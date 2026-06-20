@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Earth: The Living Planet 🌍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+:root{
+  --bg1:#050814;
+  --bg2:#0b1d3a;
+  --card:rgba(255,255,255,0.08);
+  --text:white;
+  --glow:#4cc9f0;
+}
+
+body.light{
+  --bg1:#cfe8ff;
+  --bg2:#ffffff;
+  --card:rgba(0,0,0,0.06);
+  --text:#111;
+  --glow:#0077ff;
+}
+
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background: linear-gradient(var(--bg1), var(--bg2));
+  color:var(--text);
+  overflow-x:hidden;
+  transition:0.5s;
+}
+
+/* STARS */
+.star{
+  position:fixed;
+  width:2px;height:2px;
+  background:white;
+  opacity:0.6;
+  animation:twinkle 3s infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.2}
+  50%{opacity:1}
+}
+
+/* TOP BAR */
+.topbar{
+  position:fixed;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:15px 20px;
+  z-index:1000;
+}
+
+button{
+  border:none;
+  padding:10px 15px;
+  border-radius:20px;
+  cursor:pointer;
+  background:var(--card);
+  color:var(--text);
+  backdrop-filter:blur(10px);
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:120px 20px 40px;
+}
+
+.hero h1{
+  font-size:3rem;
+  text-shadow:0 0 20px var(--glow);
+}
+
+.hero img{
+  width:170px;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+/* PARALLAX CLOUDS */
+.cloud{
+  position:absolute;
+  top:0;
+  width:120px;
+  height:60px;
+  background:white;
+  opacity:0.25;
+  border-radius:100px;
+  animation:moveCloud 25s linear infinite;
+}
+
+@keyframes moveCloud{
+  0%{transform:translateX(-200px)}
+  100%{transform:translateX(120vw)}
+}
+
+/* CONTENT */
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:15px;
+  margin:20px 0;
+  backdrop-filter:blur(10px);
+  transform:translateY(40px);
+  opacity:0;
+  transition:0.8s;
+}
+
+.card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+/* QUIZ */
+.quiz{
+  text-align:center;
+}
+
+.option{
+  display:block;
+  margin:10px auto;
+  padding:10px;
+  width:80%;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <button onclick="toggleTheme()">🌗 Toggle Theme</button>
+  <button onclick="toggleMusic()">🎵 Music</button>
+</div>
+
+<!-- STARS -->
+<script>
+for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"vh";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- CLOUDS -->
+<div class="cloud" style="top:80px;"></div>
+<div class="cloud" style="top:160px; animation-delay:5s;"></div>
+<div class="cloud" style="top:240px; animation-delay:10s;"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>🌍 Earth: The Living Story</h1>
+  <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"/>
+  <p>From cosmic dust → life → humans → civilization</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>🌌 Origin of Earth</h2>
+<p>Earth formed about 4.5 billion years ago from cosmic dust and gas. Gravity pulled everything together, forming the Sun first and then planets. Early Earth was molten, chaotic, and constantly bombarded by space rocks.</p>
+</div>
+
+<div class="card">
+<h2>🔥 Hellish Beginning</h2>
+<p>Volcanoes covered the surface. Lava oceans existed. Slowly Earth cooled and formed a crust. Water vapor condensed, creating the first oceans.</p>
+</div>
+
+<div class="card">
+<h2>🌊 Oceans & Atmosphere</h2>
+<p>Comets brought water. Volcanoes released gases. Oxygen was almost absent. The atmosphere was toxic compared to today’s breathable air.</p>
+</div>
+
+<div class="card">
+<h2>🧬 First Life</h2>
+<p>Simple single-celled organisms appeared in oceans around 3.5 billion years ago. These tiny life forms changed everything by slowly producing oxygen.</p>
+</div>
+
+<div class="card">
+<h2>🦖 Dinosaurs Era</h2>
+<p>Dinosaurs ruled Earth for millions of years until a massive asteroid caused extinction, allowing mammals to rise.</p>
+</div>
+
+<div class="card">
+<h2>🧑 Humans Arrive</h2>
+<p>Humans appeared recently in Earth’s timeline—only 300,000 years ago. Civilization, science, language, and technology followed.</p>
+</div>
+
+<div class="card">
+<h2>🌍 Earth Today</h2>
+<p>Earth is a living ecosystem full of forests, oceans, cities, and millions of species. It is beautiful but fragile and needs protection.</p>
+</div>
+
+<!-- QUIZ -->
+<div class="card quiz">
+<h2>🧠 Quick Quiz</h2>
+<p>When was Earth formed?</p>
+<button class="option" onclick="check(this,true)">4.5 Billion Years Ago</button>
+<button class="option" onclick="check(this,false)">1 Million Years Ago</button>
+<button class="option" onclick="check(this,false)">1000 Years Ago</button>
+<p id="result"></p>
+</div>
+
+</div>
+
+<footer>Made for your aesthetic Earth universe 🌍✨</footer>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/16/audio_c8c8a8b7c2.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// theme toggle
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+
+// music toggle
+let playing=false;
+function toggleMusic(){
+  let m=document.getElementById("music");
+  if(!playing){ m.play(); playing=true; }
+  else{ m.pause(); playing=false; }
+}
+
+// scroll animation
+const cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+  cards.forEach(c=>{
+    let top=c.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){
+      c.classList.add("show");
+    }
+  });
+});
+
+// quiz
+function check(btn,correct){
+  document.getElementById("result").innerText=
+  correct ? "✅ Correct!" : "❌ Nope, try again!";
+}
+
+</script>
+
+</body>
+</html>
